@@ -19,23 +19,25 @@ Subscribe with a credit card or PayPal on [RapidAPI Hub](https://rapidapi.com/Ta
 
 - **Basic (`$0/mo`, Hard Limit):** `250 req/mo` — Delayed (`30m+`) AI sentiment & impact scores, crypto/macro/stocks/forex + Binance announcements
 - **Pro (`$14.99/mo`):** `25,000 req/mo` — Real-time zero-delay feed + cross-market signal batch
-- **Ultra (`$39.99/mo`):** `150,000 req/mo` — Full `1,424+` day point-in-time historical archive with SHA-256 Merkle proofs
+- **Ultra (`$39.99/mo`):** `150,000 req/mo` — Full `1,427+ days point-in-time archive` with SHA-256 Merkle proofs
 - **Quickstart Examples:** [`rapidapi_quickstart.py`](rapidapi_quickstart.py) and [`binance_listing_alerts.py`](binance_listing_alerts.py) (`pip install requests`)
 
-## What's new in v25.58–v25.59
+## What's new in v25.58–v25.61 (`news402-worker-v25.61`)
 
 - **Push Server-Sent Events (`GET /v1/stream`):** `?tier=free` delayed (`>=30m`) SSE with `retry: 5000` and `Last-Event-ID` zero-dup resume, plus live paid SSE (`$0.005` USDC on Base or Solana via x402 or Bearer pass token).
 - **Exchange Listing & Catalyst Feed (`GET /v1/catalysts/listings`):** free delayed preview (`?mode=sample`) and live `$0.005` feed with deterministic `catalyst_type` (`LISTING`, `DELISTING`, `PERP_LAUNCH`, `MAINTENANCE`, `REGULATORY`, `MACRO`), `entities[]`, `risk_flag`, and `row_hash`.
 - **Cryptographically Provable Point-in-Time Merkle Archive (`GET /v1/merkle/latest`, `/v1/merkle/YYYY-MM-DD`, `/v1/verify`):** zero-auth SHA-256 Merkle roots (`sha256-merkle-v1`) + Base (`eip155:8453`) anchor calldata + pure-Python zero-dependency offline verifier ([`verify_pit_merkle.py`](verify_pit_merkle.py): `python3 verify_pit_merkle.py verify-proof ...`).
 - **Live Ingest Latency SLA (`GET /health`):** publishes live `snapshot_age_sec` and `capture_lag_p50_sec` / `capture_lag_p95_sec` telemetry.
 - **RapidAPI Hub (Card / PayPal Billing) & Brand Assets (`v25.59`):** Subscribe by card or PayPal on [RapidAPI Hub](https://rapidapi.com/TakashiDoyle/api/market-news-ai-sentiment-api1/pricing) (`BASIC $0/mo (250 req/mo)`, `PRO $14.99/mo (25,000 req/mo)`, `ULTRA $39.99/mo (150,000 req/mo)`) alongside zero-signup x402 USDC on Base CDP & Solana PayAI.
+- **`news402-worker-v25.61`:** `20/20 (100%) AI-scored /v1/free/latest preview`, `1,427+ days point-in-time archive`, and `10 live Base+Solana PayAPI Market endpoints`.
+  
 
 ## Free 30-Day Parquet Research Sample & Support
 
 - **Free 30-Day Sample (Parquet + JSONL.gz + Event-Study Notebook):** [takashi-doyle/crypto-market-news-ai-scored](https://huggingface.co/datasets/takashi-doyle/crypto-market-news-ai-scored) — `18,239` headlines across `742` publishers (`2026-10-27` to `2026-11-25`) + `75` recent Binance listings + `demo_event_study.ipynb` + `SHA256SUMS`.
 - **Live Delayed Feed Space:** [takashi-doyle/market-news-feed](https://huggingface.co/spaces/takashi-doyle/market-news-feed)
 - **Remote 15-Tool MCP Server (`v25.56`):** `https://goat-lighthouse.site/mcp` — accepts free preview tools (no key), `Authorization: Bearer <pass_key>`, or x402 USDC.
-- **Pass Scope (`v25.56`):** `$3` 7-day pass covers all live endpoints + trailing 14 UTC archive days; `$9` 30-day pass covers all `1,425` archive days (`2023-01-01` to `2026-11-25`) + `11,224` Binance announcements (`2017–2026`).
+- **Pass Scope (`v25.61`):** `$3` 7-day pass covers all live endpoints + trailing 14 UTC archive days; `$9` 30-day pass covers the full `1,427+ days point-in-time archive` + `11,224` Binance announcements (`2017–2026`).
 - **Support:** `support@goat-lighthouse.site`
 - **Free 30-Day Sample on Kaggle (`CC BY 4.0`, Usability `9.41`):** [takashidoylenews/crypto-and-macro-news-ai-scores-30-day-sample](https://www.kaggle.com/datasets/takashidoylenews/crypto-and-macro-news-ai-scores-30-day-sample) — same 30-day Parquet/JSONL sample + Binance announcements + `demo_event_study.ipynb` + `verify_pit_merkle.py`.
 - **RapidAPI Hub (Card / PayPal Plans):** [Market News & AI Sentiment API on RapidAPI](https://rapidapi.com/TakashiDoyle/api/market-news-ai-sentiment-api1/pricing) (`BASIC $0/mo (250 req/mo)`, `PRO $14.99/mo (25,000 req/mo)`, `ULTRA $39.99/mo (150,000 req/mo)`).
