@@ -22,8 +22,10 @@ Subscribe with a credit card or PayPal on [RapidAPI Hub](https://rapidapi.com/Ta
 - **Ultra (`$39.99/mo`):** `150,000 req/mo` — Full `1,427+ days point-in-time archive` with SHA-256 Merkle proofs
 - **Quickstart Examples:** [`rapidapi_quickstart.py`](rapidapi_quickstart.py) and [`binance_listing_alerts.py`](binance_listing_alerts.py) (`pip install requests`)
 
-## What's new in v25.58–v25.62 (`news402-worker-v25.62`)
+## What's new in v25.58-v25.63 (`news402-worker-v25.63`)
 
+- **Zero-Dependency 1-Command Quickstart (`example.py`):** Run `python3 example.py` with zero external packages, zero API key, and zero wallet to print live AI-scored headlines, a live PIT SHA-256 Merkle proof, coins, and a live HTTP `402` quote (`--stream` for live delayed SSE; `--pay` for x402 Base USDC).
+- **Signal-First Preview (`v25.63`):** `/v1/free/latest` filters out entertainment/tabloid noise and near-duplicate rewrites, prioritizing directional AI-scored crypto and macro movers; `/.well-known/agent-card.json` sets `capabilities.streaming: true`; live on PayAPI Market (13/13), 402index.io (16/16), x402scan, RapidAPI Hub, HuggingFace Space, and Official MCP Registry (v1.0.2).
 - **Push Server-Sent Events (`GET /v1/stream`):** `?tier=free` delayed (`>=30m`) SSE with `retry: 5000` and `Last-Event-ID` zero-dup resume, plus live paid SSE (`$0.005` USDC on Base or Solana via x402 or Bearer pass token).
 - **Exchange Listing & Catalyst Feed (`GET /v1/catalysts/listings`):** free delayed preview (`?mode=sample`) and live `$0.005` feed with deterministic `catalyst_type` (`LISTING`, `DELISTING`, `PERP_LAUNCH`, `MAINTENANCE`, `REGULATORY`, `MACRO`), `entities[]`, `risk_flag`, and `row_hash`.
 - **Cryptographically Provable Point-in-Time Merkle Archive (`GET /v1/merkle/latest`, `/v1/merkle/YYYY-MM-DD`, `/v1/verify`):** zero-auth SHA-256 Merkle roots (`sha256-merkle-v1`) + Base (`eip155:8453`) anchor calldata + pure-Python zero-dependency offline verifier ([`verify_pit_merkle.py`](verify_pit_merkle.py): `python3 verify_pit_merkle.py verify-proof ...`).
