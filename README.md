@@ -22,14 +22,14 @@ Subscribe with a credit card or PayPal on [RapidAPI Hub](https://rapidapi.com/Ta
 - **Ultra (`$39.99/mo`):** `150,000 req/mo` — Full `1,427+ days point-in-time archive` with SHA-256 Merkle proofs
 - **Quickstart Examples:** [`rapidapi_quickstart.py`](rapidapi_quickstart.py) and [`binance_listing_alerts.py`](binance_listing_alerts.py) (`pip install requests`)
 
-## What's new in v25.58–v25.61 (`news402-worker-v25.61`)
+## What's new in v25.58–v25.62 (`news402-worker-v25.62`)
 
 - **Push Server-Sent Events (`GET /v1/stream`):** `?tier=free` delayed (`>=30m`) SSE with `retry: 5000` and `Last-Event-ID` zero-dup resume, plus live paid SSE (`$0.005` USDC on Base or Solana via x402 or Bearer pass token).
 - **Exchange Listing & Catalyst Feed (`GET /v1/catalysts/listings`):** free delayed preview (`?mode=sample`) and live `$0.005` feed with deterministic `catalyst_type` (`LISTING`, `DELISTING`, `PERP_LAUNCH`, `MAINTENANCE`, `REGULATORY`, `MACRO`), `entities[]`, `risk_flag`, and `row_hash`.
 - **Cryptographically Provable Point-in-Time Merkle Archive (`GET /v1/merkle/latest`, `/v1/merkle/YYYY-MM-DD`, `/v1/verify`):** zero-auth SHA-256 Merkle roots (`sha256-merkle-v1`) + Base (`eip155:8453`) anchor calldata + pure-Python zero-dependency offline verifier ([`verify_pit_merkle.py`](verify_pit_merkle.py): `python3 verify_pit_merkle.py verify-proof ...`).
 - **Live Ingest Latency SLA (`GET /health`):** publishes live `snapshot_age_sec` and `capture_lag_p50_sec` / `capture_lag_p95_sec` telemetry.
 - **RapidAPI Hub (Card / PayPal Billing) & Brand Assets (`v25.59`):** Subscribe by card or PayPal on [RapidAPI Hub](https://rapidapi.com/TakashiDoyle/api/market-news-ai-sentiment-api1/pricing) (`BASIC $0/mo (250 req/mo)`, `PRO $14.99/mo (25,000 req/mo)`, `ULTRA $39.99/mo (150,000 req/mo)`) alongside zero-signup x402 USDC on Base CDP & Solana PayAI.
-- **`news402-worker-v25.61`:** `20/20 (100%) AI-scored /v1/free/latest preview`, `1,427+ days point-in-time archive`, and `10 live Base+Solana PayAPI Market endpoints`.
+- **`news402-worker-v25.62`:** `16` paid x402 resources advertised across `/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/agent-card.json`, `/llms.txt`, and JSON `/` (including `/v1/catalysts/listings`, `/v1/stream`, `/v1/merkle/latest`, and `/v1/verify`), `20/20 (100%) AI-scored /v1/free/latest preview`, `1,427+ days point-in-time archive`, and `10` live (+ `3` submitted) Base+Solana PayAPI Market endpoints.
   
 
 ## Free 30-Day Parquet Research Sample & Support
